@@ -521,7 +521,7 @@ class MessageApplication(guilds.PartialApplication):
     def make_cover_image_url(
         self,
         *,
-        file_format: typing.Literal["PNG", "JPEG", "JPG", "WEBP"] = "PNG",
+        file_format: typing.Literal["PNG", "JPEG", "JPG", "WEBP", "AVIF"] = "PNG",
         size: int = 4096,
         lossless: bool = True,
     ) -> files.URL | None:
@@ -534,7 +534,7 @@ class MessageApplication(guilds.PartialApplication):
         file_format
             The format to use for this URL.
 
-            Supports `PNG`, `JPEG`, `JPG`, and `WEBP`.
+            Supports `PNG`, `JPEG`, `JPG`, `WEBP`, and `AVIF`.
 
             If not specified, the format will be `PNG`.
         size
@@ -675,6 +675,12 @@ class PartialMessage(snowflakes.Unique):
 
     This will also be [`hikari.undefined.UNDEFINED`][] in some cases such as when Discord
     updates a message with an embed URL preview or in messages fetched from the REST API.
+    """
+
+    actor: undefined.UndefinedNoneOr[users_.User] = attrs.field(hash=False, eq=False, repr=False)
+    """The user who triggered this message if not the author, if applicable.
+
+    For example, this will be the user who added the bot for a bot join message.
     """
 
     member: undefined.UndefinedNoneOr[guilds.Member] = attrs.field(hash=False, eq=False, repr=False)
@@ -1582,6 +1588,12 @@ class Message(PartialMessage):
 
     author: users_.User = attrs.field(hash=False, eq=False, repr=True)
     """The author of this message."""
+
+    actor: users_.User | None = attrs.field(hash=False, eq=False, repr=False)
+    """The user who triggered this message if not the author, if applicable.
+
+    For example, this will be the user who added the bot for a bot join message.
+    """
 
     member: guilds.Member | None = attrs.field(hash=False, eq=False, repr=False)
     """The member properties for the message's author."""
