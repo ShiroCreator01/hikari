@@ -82,15 +82,15 @@ zstd = ["backports.zstd; python_version < '3.14'"]
 [dependency-groups]
 dev = [{ include-group = "nox" }]
 
-nox = ["nox==2026.10.20"]
+nox = ["nox==2026.12.24"]
 
 codespell = ["codespell==2.4.3"]
-coverage = ["coverage[toml]==7.18.0"]
+coverage = ["coverage[toml]==7.18.1"]
 mkdocs = [
-    "zensical==0.1.7",
+    "zensical==0.1.8",
     # Docstring parsing for API reference
     "mkdocstrings[python]==1.0.8",
-    "griffelib[faster]==2.4.1",
+    "griffelib[faster]==2.5.0",
     "griffe-inherited-docstrings==1.1.4",
     # Signature formatting
     # 
